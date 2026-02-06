@@ -10,7 +10,17 @@
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f7f7f5;
+    /* This points to your image */
+    background-image: url('../images/hands-handcream.jpg');
+
+    /* This makes the image stay fixed while you scroll */
+    background-attachment: fixed;
+
+    /* This ensures the image covers the whole screen without stretching weirdly */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
     color: #333;
 }
 
@@ -60,7 +70,7 @@ body {
 }
 
 /* =========================
-   LANDING PAGE (VIDEO)
+   LANDING PAGE (VIDEO & HERO)
 ========================= */
 
 .landing-page {
@@ -76,36 +86,131 @@ body {
 }
 
 .video-hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
 .video-overlay {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.45);
-    padding: 30px 40px;
-    border-radius: 14px;
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 10%;
+    color: white;
+    text-align: left;
 }
 
+.overlay-content {
+    position: relative;
+    z-index: 5;
+}
+
+/* Headline: "Earth Kissed" - Vibrant and Crisp */
 .video-overlay h1 {
-    font-size: 3rem;
-    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif; /* The Spa Font */
+    font-size: 4rem;
+    font-style: italic;
+    margin-bottom: 12px;
     letter-spacing: 2px;
+    color: #ffffff; /* Bright vibrant white */
+
+    /* Stronger shadow so it NEVER blends into the video trees */
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.7),
+    0px 0px 10px rgba(0, 0, 0, 0.4);
+    font-weight: 600;
 }
 
 .video-overlay p {
-    font-size: 1.2rem;
-    margin-bottom: 20px;
+    font-size: 1.4rem;
+    margin-bottom: 35px;
+    max-width: 650px;
+    line-height: 1.5;
+    color: #f0fdf4; /* A very bright, vibrant mint-white */
+    text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.6);
+    font-weight: 500;
+}
+
+/* The Product Image - Now Translucent & Larger */
+.overlay-image img {
+    position: relative;
+    top: 20px;            /* Moved slightly up to account for larger size */
+    left: -80px;
+    max-width: 500px;     /* Increased from 380px to make it BIGGER */
+
+    /* The Spa/Clear Effect */
+    background: rgba(255, 255, 255, 0.05); /* Almost 100% clear */
+    backdrop-filter: blur(5px);            /* Slight blur for that premium glass look */
+    -webkit-backdrop-filter: blur(5px);
+
+    /* Smooth Edges */
+    border-radius: 40px;                   /* Very rounded, soft corners */
+    padding: 25px;                         /* Space between product and edge */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Thin, barely-there border */
+
+    /* Remove the old shadow */
+    filter: none;
+    pointer-events: none;
 }
 
 /* =========================
-   HOME PAGE
+   UNIVERSAL BUTTON STYLE (The "Enter Site" Look)
+========================= */
+
+.btn-enter {
+    display: inline-block;
+    padding: 12px 35px;
+    background-color: #4a7c59;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-enter:hover {
+    background-color: #3e6a4d;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    color: white !important;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.overlay-text h1,
+.overlay-text p,
+.btn-enter {
+    opacity: 0;
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+.btn-enter {
+    animation-delay: 0.5s;
+}
+
+/* =========================
+   HOME, LOGIN & REGISTER PAGES
 ========================= */
 
 .container h1,
@@ -116,11 +221,14 @@ body {
 table {
     background-color: #ffffff;
 }
-
-/* =========================
-   FORMS (LOGIN & REGISTER)
-========================= */
-
+.container {
+    background: rgba(255, 255, 255, 0.85); /* White with 85% opacity */
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
 form {
     background-color: #ffffff;
     padding: 2rem;
@@ -128,16 +236,6 @@ form {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-form label {
-    font-weight: 500;
-}
-
-form input,
-form select {
-    border-radius: 8px;
-}
-
-/* Login / Register Image */
 .login-image {
     display: block;
     width: 180px;
@@ -145,23 +243,6 @@ form select {
     margin: 0 auto 25px;
     border-radius: 12px;
 }
-
-/* =========================
-   BUTTONS
-========================= */
-
-.btn-success {
-    background-color: #4a7c59;
-    border: none;
-}
-
-.btn-success:hover {
-    background-color: #3e6a4d;
-}
-
-/* =========================
-   FOOTER
-========================= */
 
 .site-footer {
     background-color: #e9ecef;
@@ -172,7 +253,7 @@ form select {
 }
 
 /* =========================
-   RESPONSIVE DESIGN
+   RESPONSIVE DESIGN (PHONES)
 ========================= */
 
 @media (max-width: 768px) {
@@ -187,6 +268,12 @@ form select {
     .video-overlay p {
         font-size: 1rem;
     }
+
+    .overlay-image img {
+        max-width: 250px;
+        top: 150px; /* Adjusted for smaller screens */
+    }
+
     .routine-gif {
         display: block;
         max-width: 250px;
@@ -194,18 +281,19 @@ form select {
         margin: 20px auto;
         border-radius: 12px;
     }
+
     .hero-left-image {
         display: block;
         width: 100%;
         max-width: 420px;
-        margin-top: 24px;
+        margin: 24px auto 0;
         border-radius: 16px;
     }
-    @media (max-width: 768px) {
-        .hero-left-image {
-            margin-left: auto;
-            margin-right: auto;
-        }
-    }
 
+
+}
+/* Ritual completed state */
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
 }
